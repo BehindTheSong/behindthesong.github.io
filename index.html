@@ -9,6 +9,7 @@
   :root {
     --bg: #0f0f14;
     --card: #1a1a23;
+    --line: #2c2c3a;
     --text: #f2f2f5;
     --muted: #9a9aa8;
     --accent: #ff4d6d;
@@ -17,153 +18,257 @@
     --sc: #ff5500;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--text);
-    line-height: 1.5;
+    line-height: 1.55;
   }
-  header {
-    text-align: center;
-    padding: 48px 20px 24px;
+  a { color: inherit; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(15,15,20,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
   }
-  header h1 {
-    margin: 0;
-    font-size: 2.2rem;
-    letter-spacing: 0.5px;
-  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 54px; }
+  nav .logo { font-weight: 700; text-decoration: none; }
+  nav .logo span { color: var(--accent); }
+  nav .menu a { margin-left: 16px; color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+
+  header { text-align: center; padding: 44px 16px 20px; }
+  header h1 { margin: 0; font-size: 2.3rem; }
   header h1 span { color: var(--accent); }
-  header p {
-    color: var(--muted);
-    margin: 10px auto 0;
-    max-width: 480px;
-  }
-  .search {
-    max-width: 640px;
-    margin: 0 auto 8px;
-    padding: 0 16px;
-  }
+  header p { color: var(--muted); margin: 10px auto 0; max-width: 480px; }
+
   .search input {
-    width: 100%;
-    padding: 14px 16px;
-    border-radius: 12px;
-    border: 1px solid #2c2c3a;
-    background: var(--card);
-    color: var(--text);
-    font-size: 1rem;
+    width: 100%; padding: 14px 16px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--card);
+    color: var(--text); font-size: 1rem;
   }
-  main {
-    max-width: 640px;
-    margin: 0 auto;
-    padding: 16px;
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+  .chip {
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+    padding: 7px 14px; border-radius: 999px; font-size: 0.85rem; cursor: pointer;
   }
-  .song {
-    background: var(--card);
-    border-radius: 16px;
-    padding: 20px;
-    margin-bottom: 16px;
-  }
+  .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .count { color: var(--muted); font-size: 0.85rem; margin: 12px 0; }
+
+  .song { background: var(--card); border-radius: 16px; padding: 20px; margin-bottom: 16px; }
   .song h2 { margin: 0; font-size: 1.25rem; }
-  .band { color: var(--accent); font-size: 0.95rem; margin: 2px 0 10px; }
+  .meta { color: var(--accent); font-size: 0.9rem; margin: 2px 0 10px; }
+  .meta small { color: var(--muted); }
   .meaning { color: #d6d6df; margin: 0 0 16px; }
   .links { display: flex; flex-wrap: wrap; gap: 8px; }
   .links a {
-    flex: 1 1 30%;
-    text-align: center;
-    padding: 10px 8px;
-    border-radius: 10px;
-    color: #fff;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 0.9rem;
+    flex: 1 1 30%; text-align: center; padding: 10px 8px; border-radius: 10px;
+    color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem;
   }
-  .yt { background: var(--yt); }
-  .sp { background: var(--sp); }
-  .sc { background: var(--sc); }
-  .empty { text-align: center; color: var(--muted); display: none; }
-  footer {
-    text-align: center;
-    color: var(--muted);
-    font-size: 0.85rem;
-    padding: 32px 16px 48px;
+  .yt { background: var(--yt); } .sp { background: var(--sp); } .sc { background: var(--sc); }
+  .empty { text-align: center; color: var(--muted); display: none; padding: 24px 0; }
+
+  section.block { padding: 36px 0 8px; }
+  section.block h2 { font-size: 1.5rem; margin: 0 0 12px; }
+  .about p { color: #d6d6df; }
+  .btn {
+    display: inline-block; background: var(--accent); color: #fff;
+    padding: 12px 20px; border-radius: 10px; text-decoration: none; font-weight: 600;
   }
+
+  /* Affiliate section: only shows if you add items below */
+  #picks { display: none; }
+  .pick {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 12px;
+  }
+  .pick b { display: block; }
+  .pick span { color: var(--muted); font-size: 0.9rem; }
+  .pick a {
+    background: #fff; color: #111; text-decoration: none; font-weight: 600;
+    padding: 9px 14px; border-radius: 9px; white-space: nowrap; font-size: 0.9rem;
+  }
+  #disclosure { display: none; color: var(--muted); font-size: 0.8rem; margin-top: 8px; }
+
+  footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 40px 16px 56px; }
   footer a { color: var(--accent); }
 </style>
 </head>
 <body>
 
-<header>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Behind the <span>Song</span></a>
+    <div class="menu">
+      <a href="#songs">Songs</a>
+      <a href="#picks" id="picksLink" style="display:none">Picks</a>
+      <a href="#about">About</a>
+    </div>
+  </div>
+</nav>
+
+<header id="top">
   <h1>Behind the <span>Song</span></h1>
   <p>The stories and meanings behind the music. Read it, then hear it.</p>
 </header>
 
-<div class="search">
-  <input id="q" type="search" placeholder="Search a song or band...">
+<div class="wrap" id="songs">
+  <div class="search"><input id="q" type="search" placeholder="Search a song or band..."></div>
+  <div class="chips" id="chips"></div>
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+  <p class="empty" id="empty">No songs found. Request one on our Facebook page!</p>
 </div>
 
-<main>
-  <div id="list"></div>
-  <p class="empty" id="empty">No songs found yet. Check the Facebook page for new posts!</p>
-</main>
+<div class="wrap">
+  <section class="block about" id="about">
+    <h2>About</h2>
+    <p>Every song has a story. <b>Behind the Song</b> shares the meaning, the history and the band behind the music we love.</p>
+    <p>We post a new song on Facebook, you read the story and share what the song means to you, then use the buttons here to listen on YouTube Music, Spotify or SoundCloud.</p>
+    <p>Want to hear about a certain song or band? Tell us on Facebook.</p>
+    <p><a class="btn" id="fbBtn" href="#" target="_blank" rel="noopener">Join us on Facebook</a></p>
+  </section>
+
+  <section class="block" id="picks">
+    <h2>Our Picks</h2>
+    <div id="picksList"></div>
+  </section>
+  <p id="disclosure">Some links on this page are affiliate links. If you buy through them we may earn a small commission at no extra cost to you.</p>
+</div>
 
 <footer>
-  Follow us on Facebook: <a href="https://facebook.com/" target="_blank" rel="noopener">Behind the Song</a><br>
-  <small>Replace the link above with your real Facebook page address.</small>
+  &copy; <span id="yr"></span> Behind the Song &middot;
+  <a id="fbLink" href="#" target="_blank" rel="noopener">Facebook</a>
 </footer>
 
 <script>
 /* ============================================================
-   ADD YOUR SONGS HERE.
-   Copy one { ... }, block, paste it below, and change the text.
-   Keep the comma after each block.
+   1) SETTINGS
+   ============================================================ */
+const FACEBOOK_URL = "https://facebook.com/";   // <-- put your real page link here
+
+/* ============================================================
+   2) YOUR SONGS. Copy one { ... }, block, paste it, change it.
+      Keep the comma after each block. Write the meaning in
+      your own words (these are short starter notes).
    ============================================================ */
 const songs = [
-  {
-    title: "Bohemian Rhapsody",
-    band: "Queen",
-    meaning: "A genre-hopping mini-opera. Freddie Mercury never fully explained it, so fans debate whether it is a confession, a story, or pure imagination. Add your own take here."
-  },
-  {
-    title: "Hotel California",
-    band: "Eagles",
-    meaning: "Often read as a story about the excess and trap of the 1970s Los Angeles music scene. Add your own interpretation and what you think it means."
-  },
-  {
-    title: "Mad World",
-    band: "Tears for Fears",
-    meaning: "A song about feeling out of place in an everyday world that seems strange. Add the story you want to tell about it."
-  }
+  { title: "Bohemian Rhapsody", band: "Queen", genre: "Rock", year: 1975,
+    meaning: "A six-minute suite that mixes ballad, opera and hard rock, and has no real chorus. Freddie Mercury never fully explained the lyrics, so fans still debate what it means." },
+  { title: "Hotel California", band: "Eagles", genre: "Rock", year: 1976,
+    meaning: "Often read as a story about the excess and the trap of the 1970s Los Angeles music scene, where you can check in but never really leave." },
+  { title: "Mad World", band: "Tears for Fears", genre: "Pop", year: 1982,
+    meaning: "A song about feeling out of place in a world that looks normal on the surface. Gary Jules's slow piano version in 2001 gave it a second life." },
+  { title: "Smells Like Teen Spirit", band: "Nirvana", genre: "Grunge", year: 1991,
+    meaning: "Kurt Cobain wanted to write a pop song, and it became the anthem of a generation. The title came from a deodorant brand a friend mentioned." },
+  { title: "Imagine", band: "John Lennon", genre: "Pop", year: 1971,
+    meaning: "A simple plea to picture a world without borders, greed or war. It became one of the best-known peace songs ever." },
+  { title: "Wish You Were Here", band: "Pink Floyd", genre: "Rock", year: 1975,
+    meaning: "A song about absence and feeling disconnected, widely linked to the band's former member Syd Barrett." },
+  { title: "Creep", band: "Radiohead", genre: "Alternative", year: 1992,
+    meaning: "A raw song about feeling like an outsider and not good enough for someone you admire." },
+  { title: "Fix You", band: "Coldplay", genre: "Pop", year: 2005,
+    meaning: "Chris Martin has said he wrote it to comfort his partner at a very painful time. It builds from quiet to huge." },
+  { title: "Hurt", band: "Nine Inch Nails", genre: "Alternative", year: 1994,
+    meaning: "Written by Trent Reznor about pain and regret. Johnny Cash's 2002 cover turned it into a look back at a whole life." },
+  { title: "Losing My Religion", band: "R.E.M.", genre: "Alternative", year: 1991,
+    meaning: "Not about religion. It is a Southern saying for being at the end of your rope, and the song is about longing and unspoken feelings." },
+  { title: "Where Is My Mind?", band: "Pixies", genre: "Alternative", year: 1988,
+    meaning: "Frank Black has said it was inspired by snorkeling and watching small fish chase him. Fight Club later made it famous again." },
+  { title: "Boulevard of Broken Dreams", band: "Green Day", genre: "Pop", year: 2004,
+    meaning: "A song about loneliness, written from the feeling of walking an empty road at night." },
+  { title: "Stairway to Heaven", band: "Led Zeppelin", genre: "Rock", year: 1971,
+    meaning: "It starts as a quiet folk song and ends as hard rock. The lyrics are open to many readings, and the band never gave one final answer." },
+  { title: "Nothing Else Matters", band: "Metallica", genre: "Metal", year: 1991,
+    meaning: "James Hetfield wrote it as a personal love song while on tour, showing a softer side of a heavy metal band." },
+  { title: "Zombie", band: "The Cranberries", genre: "Alternative", year: 1994,
+    meaning: "Dolores O'Riordan wrote it after a bombing in Warrington, England that killed two children. It is a protest against violence in the Troubles." },
+  { title: "Yesterday", band: "The Beatles", genre: "Pop", year: 1965,
+    meaning: "Paul McCartney said the melody came to him in a dream. For a while he used a silly working title, 'Scrambled Eggs'." },
+  { title: "Hallelujah", band: "Leonard Cohen", genre: "Folk", year: 1984,
+    meaning: "Mixes biblical images with love, doubt and loss. Many artists have covered it, and each version feels different." },
+  { title: "Everybody Hurts", band: "R.E.M.", genre: "Alternative", year: 1992,
+    meaning: "A message of comfort meant for people going through a hard time, reminding them they are not alone." },
+  { title: "Under the Bridge", band: "Red Hot Chili Peppers", genre: "Rock", year: 1991,
+    meaning: "Anthony Kiedis wrote about loneliness and his struggle with addiction in Los Angeles." },
+  { title: "Wonderwall", band: "Oasis", genre: "Rock", year: 1995,
+    meaning: "Noel Gallagher has described it as being about an imaginary friend who will come and save you from yourself." }
 ];
 
+/* ============================================================
+   3) AFFILIATE PICKS (optional, leave empty for now).
+      When you join an affiliate program, add items like this:
+      { name: "Wireless Headphones", note: "Great for long listening", url: "https://your-affiliate-link" },
+      The "Our Picks" section and disclosure appear automatically.
+   ============================================================ */
+const picks = [
+  // { name: "Example Headphones", note: "Why you like them", url: "https://your-affiliate-link" },
+];
+
+/* ============================================================
+   Code below: no need to change.
+   ============================================================ */
 const enc = encodeURIComponent;
+let activeGenre = "All";
+
+function esc(t) {
+  return String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
 
 function card(s) {
   const q = enc(s.title + " " + s.band);
   return `
-    <article class="song">
-      <h2>${s.title}</h2>
-      <div class="band">${s.band}</div>
-      <p class="meaning">${s.meaning}</p>
-      <div class="links">
-        <a class="yt" target="_blank" rel="noopener" href="https://music.youtube.com/search?q=${q}">YouTube Music</a>
-        <a class="sp" target="_blank" rel="noopener" href="https://open.spotify.com/search/${q}">Spotify</a>
-        <a class="sc" target="_blank" rel="noopener" href="https://soundcloud.com/search?q=${q}">SoundCloud</a>
-      </div>
-    </article>`;
+  <article class="song">
+    <h2>${esc(s.title)}</h2>
+    <div class="meta">${esc(s.band)} <small>&middot; ${esc(s.genre)} &middot; ${esc(s.year)}</small></div>
+    <p class="meaning">${esc(s.meaning)}</p>
+    <div class="links">
+      <a class="yt" target="_blank" rel="noopener" href="https://music.youtube.com/search?q=${q}">YouTube Music</a>
+      <a class="sp" target="_blank" rel="noopener" href="https://open.spotify.com/search/${q}">Spotify</a>
+      <a class="sc" target="_blank" rel="noopener" href="https://soundcloud.com/search?q=${q}">SoundCloud</a>
+    </div>
+  </article>`;
 }
 
-function render(filter = "") {
-  const f = filter.trim().toLowerCase();
+function renderChips() {
+  const genres = ["All", ...new Set(songs.map(s => s.genre))];
+  document.getElementById("chips").innerHTML = genres.map(g =>
+    `<button class="chip ${g === activeGenre ? "on" : ""}" data-g="${esc(g)}">${esc(g)}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    activeGenre = b.dataset.g; renderChips(); render();
+  });
+}
+
+function render() {
+  const f = document.getElementById("q").value.trim().toLowerCase();
   const shown = songs.filter(s =>
-    (s.title + " " + s.band).toLowerCase().includes(f)
-  );
+    (activeGenre === "All" || s.genre === activeGenre) &&
+    (s.title + " " + s.band).toLowerCase().includes(f));
   document.getElementById("list").innerHTML = shown.map(card).join("");
   document.getElementById("empty").style.display = shown.length ? "none" : "block";
+  document.getElementById("count").textContent = shown.length + " song" + (shown.length === 1 ? "" : "s");
 }
 
-document.getElementById("q").addEventListener("input", e => render(e.target.value));
-render();
+function renderPicks() {
+  if (!picks.length) return;
+  document.getElementById("picks").style.display = "block";
+  document.getElementById("picksLink").style.display = "inline";
+  document.getElementById("disclosure").style.display = "block";
+  document.getElementById("picksList").innerHTML = picks.map(p => `
+    <div class="pick">
+      <div><b>${esc(p.name)}</b><span>${esc(p.note || "")}</span></div>
+      <a href="${esc(p.url)}" target="_blank" rel="sponsored noopener">View</a>
+    </div>`).join("");
+}
+
+document.getElementById("q").addEventListener("input", render);
+document.getElementById("fbBtn").href = FACEBOOK_URL;
+document.getElementById("fbLink").href = FACEBOOK_URL;
+document.getElementById("yr").textContent = new Date().getFullYear();
+renderChips(); render(); renderPicks();
 </script>
 </body>
 </html>
